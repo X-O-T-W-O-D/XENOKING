@@ -1588,6 +1588,11 @@ upload_register_after_title: "Añadir a la pantalla de inicio de la PS5 al termi
 upload_register_after_desc: "Registra el juego en la PS5 justo después de terminar la subida, para que esté listo para iniciarse — sin pasar por la Biblioteca. Si este paso falla, la subida en sí no se ve afectada y aún puedes añadirlo desde la Biblioteca.",
 upload_done_next_hint: "Siguiente: abre la Biblioteca para registrarlo o montarlo y que aparezca en la pantalla de inicio de la PS5.",
 upload_done_open_library: "Abrir Biblioteca",
+  trainers_back_to_top: "Volver arriba",
+  trainers_sort: "Ordenar",
+  trainers_sort_cheats: "Más trucos",
+  trainers_sort_name: "Nombre",
+  trainers_sort_versions: "Más versiones",
 };
 
 export default es;

@@ -1588,6 +1588,11 @@ err_payload_rejected: "La PS5 ha rifiutato la richiesta: {reason}",
   upload_register_after_desc: "Registra il gioco sulla PS5 subito dopo la fine del caricamento, così è pronto da avviare — senza passare dalla Library. Se questo passaggio fallisce, il caricamento in sé non ne risente e puoi sempre aggiungerlo dalla Library.",
   upload_done_next_hint: "Prossimo passo: apri la Library per registrarlo o montarlo, così compare nella home della PS5.",
   upload_done_open_library: "Apri Library",
+  trainers_back_to_top: "Torna su",
+  trainers_sort: "Ordina",
+  trainers_sort_cheats: "Più trucchi",
+  trainers_sort_name: "Nome",
+  trainers_sort_versions: "Più versioni",
 };
 
 export default it;

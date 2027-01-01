@@ -1668,6 +1668,11 @@ err_payload_rejected: "PS5 ปฏิเสธคำขอ: {reason}",
   upload_done_next_hint:
     "ขั้นต่อไป: เปิดไลบรารีเพื่อลงทะเบียนหรือเมานต์ ให้เกมปรากฏบนหน้าจอหลัก PS5",
   upload_done_open_library: "เปิดไลบรารี",
+  trainers_back_to_top: "กลับขึ้นด้านบน",
+  trainers_sort: "เรียงลำดับ",
+  trainers_sort_cheats: "สูตรโกงมากที่สุด",
+  trainers_sort_name: "ชื่อ",
+  trainers_sort_versions: "เวอร์ชันมากที่สุด",
 };
 
 export default th;

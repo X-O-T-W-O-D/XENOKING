@@ -1589,6 +1589,11 @@ err_payload_rejected: "PS5 拒絕了此請求:{reason}",
   upload_register_after_desc: "上傳完成後立即向 PS5 註冊該遊戲，讓它可以直接啟動 — 不必再到資源庫操作。如果此步驟失敗，上傳本身不受影響，您仍可從資源庫加入。",
   upload_done_next_hint: "下一步：開啟資源庫進行註冊或掛載，讓它顯示在 PS5 主畫面。",
   upload_done_open_library: "開啟資源庫",
+  trainers_back_to_top: "返回頂端",
+  trainers_sort: "排序",
+  trainers_sort_cheats: "金手指最多",
+  trainers_sort_name: "名稱",
+  trainers_sort_versions: "版本最多",
 };
 
 export default zh_TW;

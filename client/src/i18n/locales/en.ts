@@ -1913,6 +1913,11 @@ shortcuts_help: "Show this help",
 shortcuts_close: "Close any open modal or overlay",
 shortcuts_move_selection: "Move selection in lists / palette",
 shortcuts_activate: "Open / activate",
+  trainers_back_to_top: "Back to top",
+  trainers_sort: "Sort",
+  trainers_sort_cheats: "Most cheats",
+  trainers_sort_name: "Name",
+  trainers_sort_versions: "Most versions",
 };
 
 export default en;

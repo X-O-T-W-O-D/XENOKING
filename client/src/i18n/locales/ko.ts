@@ -1679,6 +1679,11 @@ err_payload_rejected: "PS5가 요청을 거부했습니다: {reason}",
   upload_done_next_hint:
     "다음: 라이브러리를 열어 등록하거나 마운트하면 PS5 홈 화면에 표시됩니다.",
   upload_done_open_library: "라이브러리 열기",
+  trainers_back_to_top: "맨 위로",
+  trainers_sort: "정렬",
+  trainers_sort_cheats: "치트 많은 순",
+  trainers_sort_name: "이름",
+  trainers_sort_versions: "버전 많은 순",
 };
 
 export default ko;

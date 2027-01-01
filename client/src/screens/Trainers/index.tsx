@@ -1,11 +1,13 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Target, Search, X, Zap, ZapOff, Download, Plug, PlugZap } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { ArrowUp, Target, Search, X, Zap, ZapOff, Download, Plug, PlugZap } from "lucide-react";
 
 import { PageHeader, Button, EmptyState } from "../../components";
 import { useConnectionStore } from "../../state/connection";
 import { useGameCover } from "../../lib/covers";
 import { listTrainers, cheatSync, type TrainerRow } from "../../lib/trainers";
 import { attach, applyCheat, type AttachInfo } from "../../lib/ps5debug";
+import { useTr } from "../../state/lang";
+import { sortGroups, TRAINER_SORTS, type TrainerSort } from "./sort";
 
 function playSfx(name: "on" | "off") {
   try {
@@ -25,6 +27,11 @@ function playSfx(name: "on" | "off") {
  */
 type Fmt = "ALL" | "JSON" | "SHN" | "MC4" | "XML";
 type Plat = "ALL" | "PS5" | "PS4";
+
+/** Cards added per "Load more" click. */
+const PAGE = 500;
+/** Scroll distance (px) after which the back-to-top button shows. */
+const TOP_BUTTON_AFTER = 400;
 
 interface Group {
   key: string;
@@ -67,6 +74,7 @@ function groupRows(rows: TrainerRow[]): Group[] {
 }
 
 export default function TrainersScreen() {
+  const tr = useTr();
   const host = useConnectionStore((s) => s.host);
   const [rows, setRows] = useState<TrainerRow[]>([]);
   const [term, setTerm] = useState("");
@@ -75,7 +83,9 @@ export default function TrainersScreen() {
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
   const [open, setOpen] = useState<Group | null>(null);
-  const [showCount, setShowCount] = useState(500);
+  const [showCount, setShowCount] = useState(PAGE);
+  const [sort, setSort] = useState<TrainerSort>("name");
+  const listRef = useRef<HTMLDivElement>(null);
 
   const load = useCallback(async () => {
     setBusy(true);
@@ -126,7 +136,7 @@ export default function TrainersScreen() {
   }, []);
 
   const groups = useMemo(() => {
-    setShowCount(500);
+    setShowCount(PAGE);
     const t = term.trim().toLowerCase();
     const filtered = rows.filter((r) => {
       if (fmt !== "ALL" && r.format !== fmt) return false;
@@ -145,7 +155,8 @@ export default function TrainersScreen() {
     [rows],
   );
 
-  const shown = groups.slice(0, showCount);
+  const sorted = useMemo(() => sortGroups(groups, sort), [groups, sort]);
+  const shown = sorted.slice(0, showCount);
 
   const chip = (active: boolean) =>
     `rounded-md px-2.5 py-1 text-xs font-semibold ${
@@ -191,45 +202,68 @@ export default function TrainersScreen() {
             <button key={f} className={chip(fmt === f)} onClick={() => setFmt(f)}>{f}</button>
           ))}
         </div>
+        <label className="flex items-center gap-1.5 text-xs font-semibold text-[var(--color-muted)]">
+          {tr("trainers_sort", "Sort")}
+          <select
+            value={sort}
+            onChange={(e) => setSort(e.target.value as TrainerSort)}
+            className="rounded-md border border-[var(--color-border)] bg-[var(--color-surface-2)] px-2 py-1 text-xs text-[var(--color-text)] outline-none focus:border-[var(--color-gold)]"
+          >
+            {TRAINER_SORTS.map(([id, label]) => (
+              <option key={id} value={id}>{tr(`trainers_sort_${id}`, label)}</option>
+            ))}
+          </select>
+        </label>
       </div>
 
       {status && <div className="mb-2 text-xs text-[var(--color-muted)]">{status}</div>}
 
-      <div className="min-h-0 flex-1 overflow-y-auto pr-1">
-        {groups.length === 0 ? (
-          <EmptyState
-            icon={Target}
-            title={busy ? "Working…" : rows.length === 0 ? "No trainers yet" : "No match"}
-            message={
-              busy
-                ? "Syncing / loading…"
-                : rows.length === 0
-                  ? status || "Hit Sync now."
-                  : `No trainer for “${term || "that filter"}”. Your library has ${libraryCount.toLocaleString()} games — try another name (e.g. Elden Ring, God of War, Spider-Man).`
-            }
-          />
-        ) : (
-          <>
-            <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))" }}>
-              {shown.map((g) => (
-                <TrainerCard key={g.key} host={host} group={g} onOpen={() => setOpen(g)} />
-              ))}
-            </div>
-            {groups.length > shown.length && (
-              <div className="flex flex-col items-center gap-2 py-4">
-                <button
-                  onClick={() => setShowCount((c) => c + 500)}
-                  className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] px-4 py-2 text-sm font-semibold hover:border-[var(--color-gold)] hover:text-[var(--color-gold)]"
-                >
-                  Load more ({Math.min(500, groups.length - shown.length)} more)
-                </button>
-                <span className="text-xs text-[var(--color-muted)]">
-                  Showing {shown.length.toLocaleString()} of {groups.length.toLocaleString()} — search to jump to a specific game
-                </span>
+      <div className="relative min-h-0 flex-1">
+        <div ref={listRef} className="h-full overflow-y-auto pr-1">
+          {groups.length === 0 ? (
+            <EmptyState
+              icon={Target}
+              title={busy ? "Working…" : rows.length === 0 ? "No trainers yet" : "No match"}
+              message={
+                busy
+                  ? "Syncing / loading…"
+                  : rows.length === 0
+                    ? status || "Hit Sync now."
+                    : `No trainer for “${term || "that filter"}”. Your library has ${libraryCount.toLocaleString()} games — try another name (e.g. Elden Ring, God of War, Spider-Man).`
+              }
+            />
+          ) : (
+            <>
+              <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))" }}>
+                {shown.map((g) => (
+                  <TrainerCard key={g.key} host={host} group={g} onOpen={() => setOpen(g)} />
+                ))}
               </div>
-            )}
-          </>
-        )}
+              {groups.length > shown.length && (
+                <div className="flex flex-col items-center gap-2 py-4">
+                  <div className="flex flex-wrap justify-center gap-2">
+                    <button
+                      onClick={() => setShowCount((c) => c + PAGE)}
+                      className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] px-4 py-2 text-sm font-semibold hover:border-[var(--color-gold)] hover:text-[var(--color-gold)]"
+                    >
+                      Load more ({Math.min(PAGE, groups.length - shown.length)} more)
+                    </button>
+                    <button
+                      onClick={() => setShowCount(groups.length)}
+                      className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] px-4 py-2 text-sm font-semibold hover:border-[var(--color-gold)] hover:text-[var(--color-gold)]"
+                    >
+                      {tr("library_show_all", { count: groups.length }, `Show all ${groups.length}`)}
+                    </button>
+                  </div>
+                  <span className="text-xs text-[var(--color-muted)]">
+                    Showing {shown.length.toLocaleString()} of {groups.length.toLocaleString()} — search to jump to a specific game
+                  </span>
+                </div>
+              )}
+            </>
+          )}
+        </div>
+        <BackToTop listRef={listRef} />
       </div>
 
       {open && <CheatModal host={host} group={open} onClose={() => setOpen(null)} />}
@@ -237,21 +271,85 @@ export default function TrainersScreen() {
   );
 }
 
-function TrainerCard({ host, group, onOpen }: { host: string; group: Group; onOpen: () => void }) {
-  const cover = useGameCover(host, group.titleId, group.game);
+/** Back-to-top button for the card list. Keeps its own scroll state, so showing
+ *  or hiding it doesn't draw every card again. */
+function BackToTop({ listRef }: { listRef: RefObject<HTMLDivElement | null> }) {
+  const tr = useTr();
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const el = listRef.current;
+    if (!el) return;
+    const onScroll = () => setScrolled(el.scrollTop > TOP_BUTTON_AFTER);
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => el.removeEventListener("scroll", onScroll);
+  }, [listRef]);
+
+  const backToTop = () => {
+    const el = listRef.current;
+    if (!el) return;
+    // From far down, jump close first and glide the rest: gliding past
+    // thousands of cards is slow and would start a cover lookup for each.
+    el.scrollTop = Math.min(el.scrollTop, el.clientHeight * 2);
+    // index.css shortens CSS animations under prefers-reduced-motion, but not
+    // a scroll started from script, so that one is checked here.
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
+  };
+
+  const label = tr("trainers_back_to_top", "Back to top");
   return (
     <button
+      onClick={backToTop}
+      aria-label={label}
+      title={label}
+      className={`absolute bottom-4 left-4 flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-gold)] text-[#1a1206] shadow-lg transition-all duration-200 hover:-translate-y-0.5 ${
+        scrolled ? "visible translate-y-0 opacity-100" : "invisible translate-y-3 opacity-0"
+      }`}
+    >
+      <ArrowUp size={20} />
+    </button>
+  );
+}
+
+/** The cover, or the letter tile. Mounted only once its card comes near the
+ *  screen: a cover lookup can reach the console and the patches sites, and
+ *  "Show all" puts thousands of cards on the page at once. */
+function CardCover({ host, group }: { host: string; group: Group }) {
+  const cover = useGameCover(host, group.titleId, group.game);
+  return cover ? <img src={cover} alt="" className="h-full w-full object-cover" /> : <LetterTile group={group} />;
+}
+
+function LetterTile({ group }: { group: Group }) {
+  return (
+    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[var(--color-surface-3)] to-[var(--color-surface)] text-3xl font-black text-[var(--color-gold)]">
+      {(group.game || group.titleId || "?").slice(0, 1).toUpperCase()}
+    </div>
+  );
+}
+
+function TrainerCard({ host, group, onOpen }: { host: string; group: Group; onOpen: () => void }) {
+  const ref = useRef<HTMLButtonElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || near) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) setNear(true);
+      },
+      { rootMargin: "400px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [near]);
+  return (
+    <button
+      ref={ref}
       onClick={onOpen}
-      className="group flex flex-col overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-2)] text-left transition hover:border-[var(--color-gold)]"
+      className="group flex flex-col [contain-intrinsic-size:auto_260px] [content-visibility:auto] overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-2)] text-left transition hover:border-[var(--color-gold)]"
     >
       <div className="relative aspect-[3/4] w-full bg-[var(--color-surface-3)]">
-        {cover ? (
-          <img src={cover} alt="" className="h-full w-full object-cover" />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[var(--color-surface-3)] to-[var(--color-surface)] text-3xl font-black text-[var(--color-gold)]">
-            {(group.game || group.titleId || "?").slice(0, 1).toUpperCase()}
-          </div>
-        )}
+        {near ? <CardCover host={host} group={group} /> : <LetterTile group={group} />}
         <span className={`absolute left-1.5 top-1.5 rounded px-1.5 py-0.5 text-[9px] font-bold ${group.platform === "PS5" ? "bg-[var(--color-ps5-soft)] text-[var(--color-ps5)]" : "bg-[var(--color-ps4-soft)] text-[var(--color-ps4)]"}`}>
           {group.platform}
         </span>

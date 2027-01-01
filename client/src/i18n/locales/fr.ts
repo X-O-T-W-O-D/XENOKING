@@ -1678,6 +1678,11 @@ err_payload_rejected: "La PS5 a rejeté la requête : {reason}",
   upload_done_next_hint:
     "Ensuite : ouvrez la Library pour l'enregistrer ou le monter afin qu'il apparaisse sur l'écran d'accueil PS5.",
   upload_done_open_library: "Ouvrir la Library",
+  trainers_back_to_top: "Retour en haut",
+  trainers_sort: "Trier",
+  trainers_sort_cheats: "Le plus de triches",
+  trainers_sort_name: "Nom",
+  trainers_sort_versions: "Le plus de versions",
 };
 
 export default fr;
