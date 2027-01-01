@@ -1643,6 +1643,11 @@ err_payload_rejected: "PS5 đã từ chối yêu cầu: {reason}",
   upload_register_after_desc: "Đăng ký game với PS5 ngay sau khi tải lên xong, để sẵn sàng khởi chạy — không cần vào Thư viện. Nếu bước này thất bại, bản tải lên không bị ảnh hưởng và bạn vẫn có thể thêm từ Thư viện.",
   upload_done_next_hint: "Tiếp theo: mở Thư viện để đăng ký hoặc mount, để game hiện trên màn hình chính của PS5.",
   upload_done_open_library: "Mở Thư viện",
+  trainers_back_to_top: "Về đầu trang",
+  trainers_sort: "Sắp xếp",
+  trainers_sort_cheats: "Nhiều cheat nhất",
+  trainers_sort_name: "Tên",
+  trainers_sort_versions: "Nhiều phiên bản nhất",
 };
 
 export default vi;

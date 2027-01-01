@@ -1641,6 +1641,11 @@ upload_register_after_title: "أضف إلى الشاشة الرئيسية لجه
 upload_register_after_desc: "يسجل اللعبة مع PS5 مباشرة بعد انتهاء التحميل، بحيث تكون جاهزة للإطلاق — لا حاجة لزيارة المكتبة. إذا فشلت هذه الخطوة، فلن يتأثر التحميل نفسه ولا يزال بإمكانك إضافته من المكتبة.",
 upload_done_next_hint: "التالي: افتح المكتبة للتسجيل أو تثبيتها بحيث تظهر على الشاشة الرئيسية لبلاي ستيشن 5.",
 upload_done_open_library: "افتح المكتبة",
+  trainers_back_to_top: "العودة إلى الأعلى",
+  trainers_sort: "ترتيب",
+  trainers_sort_cheats: "الأكثر غشًا",
+  trainers_sort_name: "الاسم",
+  trainers_sort_versions: "الأكثر إصدارات",
 };
 
 export default ar;

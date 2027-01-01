@@ -1683,6 +1683,11 @@ err_payload_rejected: "PS5 がリクエストを拒否しました: {reason}",
   upload_done_next_hint:
     "次のステップ: ライブラリを開いて登録またはマウントすると、PS5 のホーム画面に表示されます。",
   upload_done_open_library: "ライブラリを開く",
+  trainers_back_to_top: "先頭に戻る",
+  trainers_sort: "並べ替え",
+  trainers_sort_cheats: "チートが多い順",
+  trainers_sort_name: "名前",
+  trainers_sort_versions: "バージョンが多い順",
 };
 
 export default ja;

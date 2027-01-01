@@ -1676,6 +1676,11 @@ upload_register_after_desc:
 upload_done_next_hint:
   "Próximo passo: abra a Biblioteca para registrá-lo ou montá-lo, e ele aparecerá na tela inicial do PS5.",
 upload_done_open_library: "Abrir Biblioteca",
+  trainers_back_to_top: "Voltar ao topo",
+  trainers_sort: "Ordenar",
+  trainers_sort_cheats: "Mais trapaças",
+  trainers_sort_name: "Nome",
+  trainers_sort_versions: "Mais versões",
 };
 
 export default pt_BR;

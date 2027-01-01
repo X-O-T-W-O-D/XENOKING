@@ -1641,6 +1641,11 @@ upload_register_after_title: "সম্পন্ন হলে PS5 হোম স�
 upload_register_after_desc: "আপলোড শেষ হওয়ার ঠিক পরে PS5 দিয়ে গেমটি নিবন্ধন করে, তাই এটি চালু করার জন্য প্রস্তুত — কোনও লাইব্রেরির ভিজিটের প্রয়োজন নেই । যদি এই পদক্ষেপটি ব্যর্থ হয় তবে আপলোড নিজেই প্রভাবিত হয় না এবং আপনি এখনও এটি লাইব্রেরি থেকে যুক্ত করতে পারেন ।",
 upload_done_next_hint: "পরবর্তী: লাইব্রেরিটি নিবন্ধন করতে বা মাউন্ট করতে খুলুন যাতে এটি PS5 হোম স্ক্রিনে প্রদর্শিত হয় ।",
 upload_done_open_library: "লাইব্রেরি খুলুন",
+  trainers_back_to_top: "উপরে ফিরে যান",
+  trainers_sort: "সাজান",
+  trainers_sort_cheats: "সবচেয়ে বেশি চিট",
+  trainers_sort_name: "নাম",
+  trainers_sort_versions: "সবচেয়ে বেশি সংস্করণ",
 };
 
 export default bn;

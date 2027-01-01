@@ -1678,6 +1678,11 @@ err_payload_rejected: "PS5 ने अनुरोध अस्वीकार �
   upload_done_next_hint:
     "आगे: लाइब्रेरी खोलकर उसे पंजीकृत या माउंट करें ताकि वह PS5 होम स्क्रीन पर दिखे।",
   upload_done_open_library: "लाइब्रेरी खोलें",
+  trainers_back_to_top: "ऊपर वापस जाएँ",
+  trainers_sort: "क्रमबद्ध करें",
+  trainers_sort_cheats: "सबसे ज़्यादा चीट",
+  trainers_sort_name: "नाम",
+  trainers_sort_versions: "सबसे ज़्यादा संस्करण",
 };
 
 export default hi;

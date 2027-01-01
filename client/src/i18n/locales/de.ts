@@ -1649,6 +1649,11 @@ err_payload_rejected: "Die PS5 hat die Anfrage abgelehnt: {reason}",
   upload_register_after_desc: "Registriert das Spiel direkt nach Abschluss des Uploads bei der PS5, sodass es startbereit ist — kein Besuch der Bibliothek nötig. Schlägt dieser Schritt fehl, bleibt der Upload selbst unberührt und du kannst es weiterhin über die Bibliothek hinzufügen.",
   upload_done_next_hint: "Als Nächstes: Öffne die Bibliothek, um es zu registrieren oder zu mounten, damit es auf dem PS5-Startbildschirm erscheint.",
   upload_done_open_library: "Bibliothek öffnen",
+  trainers_back_to_top: "Nach oben",
+  trainers_sort: "Sortieren",
+  trainers_sort_cheats: "Meiste Cheats",
+  trainers_sort_name: "Name",
+  trainers_sort_versions: "Meiste Versionen",
 };
 
 export default de;

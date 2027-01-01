@@ -1650,6 +1650,11 @@ upload_register_after_title: "Tambahkan ke layar utama PS5 setelah selesai",
 upload_register_after_desc: "Mendaftarkan game ke PS5 segera setelah unggahan selesai, sehingga siap diluncurkan — tanpa perlu membuka Pustaka. Jika langkah ini gagal, unggahan itu sendiri tidak terpengaruh dan Anda tetap bisa menambahkannya dari Pustaka.",
 upload_done_next_hint: "Berikutnya: buka Pustaka untuk mendaftarkan atau memasangnya agar muncul di layar utama PS5.",
 upload_done_open_library: "Buka Pustaka",
+  trainers_back_to_top: "Kembali ke atas",
+  trainers_sort: "Urutkan",
+  trainers_sort_cheats: "Cheat terbanyak",
+  trainers_sort_name: "Nama",
+  trainers_sort_versions: "Versi terbanyak",
 };
 
 export default id;

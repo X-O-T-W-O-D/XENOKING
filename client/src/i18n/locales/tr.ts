@@ -1648,6 +1648,11 @@ err_payload_rejected: "PS5 isteği reddetti: {reason}",
   upload_register_after_desc: "Yükleme biter bitmez oyunu PS5'e kaydeder, böylece başlatmaya hazır olur — Kütüphane'ye uğramak gerekmez. Bu adım başarısız olursa yüklemenin kendisi etkilenmez ve oyunu yine Kütüphane'den ekleyebilirsiniz.",
   upload_done_next_hint: "Sıradaki: PS5 ana ekranında görünmesi için Kütüphane'yi açıp oyunu kaydedin veya bağlayın.",
   upload_done_open_library: "Kütüphaneyi Aç",
+  trainers_back_to_top: "Başa dön",
+  trainers_sort: "Sırala",
+  trainers_sort_cheats: "En çok hile",
+  trainers_sort_name: "Ad",
+  trainers_sort_versions: "En çok sürüm",
 };
 
 export default tr;

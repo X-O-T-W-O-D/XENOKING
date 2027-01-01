@@ -1594,6 +1594,11 @@ err_payload_rejected: "PS5 拒绝了该请求：{reason}",
   upload_register_after_desc: "上传完成后立即将游戏注册到 PS5，使其可以直接启动 — 无需再去库操作。即使此步骤失败，上传本身也不受影响，您仍可在库中添加它。",
   upload_done_next_hint: "下一步：打开库进行注册或挂载，让它显示在 PS5 主屏幕上。",
   upload_done_open_library: "打开库",
+  trainers_back_to_top: "返回顶部",
+  trainers_sort: "排序",
+  trainers_sort_cheats: "金手指最多",
+  trainers_sort_name: "名称",
+  trainers_sort_versions: "版本最多",
 };
 
 export default zh_CN;
